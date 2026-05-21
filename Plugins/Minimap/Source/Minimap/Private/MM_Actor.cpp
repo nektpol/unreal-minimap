@@ -10,6 +10,8 @@
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "InputActionValue.h"
+#include "MinimapInterface.h"
+#include "GameFramework/HUD.h"
 
 
 // Sets default values
@@ -72,6 +74,8 @@ void AMM_Actor::BeginPlay()
 	MinimapWidget = CreateWidget<UMM_Widget>(GetWorld(), WidgetClass);
 	MinimapWidget->InitializeMinimapWidget(this);
 	CheckForUninitializedPois();
+	//TODO: Add log
+	IMinimapInterface::Execute_SetMinimap(GetHUD(), GetMinimapWidget());
 
 }
 
@@ -101,6 +105,18 @@ void AMM_Actor::AddPoiOnMinimap(AActor* Actor)
 	{
 		PoisActors[Actor] = MinimapWidget->AddPoi(Actor);
 	}
+}
+
+UMM_Widget* AMM_Actor::GetMinimapWidget()
+{
+	MinimapWidget->SetMapSizeAndMaterial(MinimapMaterial, MinimapSize);
+	return MinimapWidget;
+}
+
+UMM_Widget* AMM_Actor::GetMapWidget()
+{
+	MinimapWidget->SetMapSizeAndMaterial(BigMapMaterial, BigMapSize);
+	return MinimapWidget;
 }
 
 float AMM_Actor::GetMapSize()
@@ -193,6 +209,15 @@ void AMM_Actor::HandleMinimapZoom(const FInputActionValue& InputValue)
 
 void AMM_Actor::HandleToggleMap()
 {
+	if (bInBigMapMode)
+	{
+		IMinimapInterface::Execute_SetMinimap(GetHUD(), GetMinimapWidget());
+	}
+	else
+	{
+		IMinimapInterface::Execute_SetBigMap(GetHUD(), GetMapWidget());
+	}
+	
 	OnToggleMap.Broadcast();
 }
 
@@ -212,4 +237,15 @@ void AMM_Actor::CheckForUninitializedPois()
 			PoisActors[Poi.Key] = MinimapWidget->AddPoi(Poi.Key);
 		}
 	}
+}
+
+AHUD* AMM_Actor::GetHUD()
+{
+	AHUD* HUD = nullptr;
+	APlayerController* PlayerController = GetWorld() != nullptr ? GetWorld()->GetFirstPlayerController() : nullptr;
+	if (PlayerController != nullptr)
+	{
+		HUD = PlayerController->GetHUD();
+	}
+	return HUD;
 }

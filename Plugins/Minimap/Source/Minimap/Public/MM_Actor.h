@@ -70,7 +70,13 @@ private:
 	UMaterialInterface* MinimapMaterial;
 	
 	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Minimap|References", meta = (AllowPrivateAccess = true))
-	UMaterialInterface* MapMaterial;
+	float MinimapSize = 128.f;
+	
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Minimap|References", meta = (AllowPrivateAccess = true))
+	UMaterialInterface* BigMapMaterial;
+	
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Minimap|References", meta = (AllowPrivateAccess = true))
+	float BigMapSize = 1024.f;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Minimap|Settings", meta = (AllowPrivateAccess = true))
 	float OrthoWidth = 1536.0f;
@@ -113,5 +119,10 @@ private:
 	
 	UPROPERTY()
 	bool bInputsAreBinded = false;
+	
+	
+	AHUD* GetHUD();
+	
+	bool bInBigMapMode = false;
 	
 };

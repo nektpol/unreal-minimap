@@ -21,6 +21,8 @@ public:
 	UMM_POI_Widget* AddPoi(AActor* Actor);
 	float GetMapSize();
 	
+	void SetMapSizeAndMaterial(UMaterialInterface* Material, float MapSize);
+	
 protected:
 	virtual void NativePreConstruct() override;
 	virtual void NativeConstruct() override;
@@ -37,10 +39,7 @@ private:
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Minimap|References", meta = (AllowPrivateAccess = true))
 	TSubclassOf<UMM_POI_Widget> PoiWidgetClass = nullptr;
-	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Minimap|References", meta = (AllowPrivateAccess = true))
-	UMaterialInterface* MinimapMaterial = nullptr;
-	
+		
 	UPROPERTY()
 	AMM_Actor* MinimapActor = nullptr;
 	

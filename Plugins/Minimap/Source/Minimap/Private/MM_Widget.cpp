@@ -13,10 +13,6 @@ void UMM_Widget::NativePreConstruct()
 {
 	Super::NativePreConstruct();
 	
-	if (MinimapMaterial != nullptr)
-	{
-		MinimapImage->SetBrushFromMaterial(MinimapMaterial);
-	}
 }
 
 void UMM_Widget::NativeConstruct()
@@ -70,4 +66,11 @@ float UMM_Widget::GetMapSize()
 	}
 
 	return 0.0f;
+}
+
+void UMM_Widget::SetMapSizeAndMaterial(UMaterialInterface* Material, float MapSize)
+{
+	MinimapImage->SetBrushFromMaterial(Material);
+	RootSizeBox->SetHeightOverride(MapSize);
+	RootSizeBox->SetWidthOverride(MapSize);
 }
