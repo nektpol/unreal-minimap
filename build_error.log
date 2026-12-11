@@ -1,0 +1,5 @@
+Using bundled DotNet SDK version: 8.0.300 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" UnrealMinimapEditor Win64 Development "-Project=C:\Unreal Projects\unreal-minimap\UnrealMinimap.uproject" -WaitMutex
+Log file: C:\Users\nektp\AppData\Local\UnrealBuildTool\Log.txt
+Using 'git status' to determine working set for adaptive non-unity build (C:\Unreal Projects\unreal-minimap).
+Creating makefile for UnrealMinimapEditor (no existing makefile)
